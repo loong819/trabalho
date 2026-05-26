@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunZone - Entretenimento</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6d28d9, #ec4899, #ef4444);
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fde047;
+    }
+
+    .hero {
+      height: 85vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(88,28,135,0.5)),
+        url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1400&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      color: #d4d4d4;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-content button {
+      margin-top: 30px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 15px;
+      background: #ec4899;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(236,72,153,0.5);
+    }
+
+    .hero-content button:hover {
+      transform: scale(1.05);
+      background: #f472b6;
+      box-shadow: 0 0 30px rgba(236,72,153,0.8);
+    }
+
+    .content {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .content-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .content-top h2 {
+      font-size: 2.5rem;
+    }
+
+    .search-box input {
+      padding: 14px 20px;
+      width: 300px;
+      border-radius: 12px;
+      border: 1px solid #444;
+      background: #111;
+      color: white;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 15px rgba(236,72,153,0.5);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #18181b;
+      border-radius: 25px;
+      overflow: hidden;
+      transition: 0.4s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(236,72,153,0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .card-content p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card-content button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      background: #7c3aed;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card-content button:hover {
+      background: #8b5cf6;
+    }
+
+    .newsletter {
+      background: linear-gradient(90deg, #111827, #27272a);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter p {
+      color: #d4d4d4;
+      margin-bottom: 30px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 15px 20px;
+      width: 350px;
+      border-radius: 15px;
+      border: 1px solid #444;
+      background: black;
+      color: white;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 15px;
+      background: #ec4899;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background: #f472b6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #27272a;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .content-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-box input {
+        width: 100%;
+      }
+
+      nav {
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="logo">FunZone</div>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Seu Mundo de Diversão</h1>
+
+      <p>
+        Filmes, músicas, séries e games em um só lugar com um visual moderno e interativo.
+      </p>
+
+      <button>Explorar Agora</button>
+    </div>
+  </section>
+
+  <section class="content" id="conteudo">
+    <div class="content-top">
+      <h2>Conteúdo Popular</h2>
+
+      <div class="search-box">
+        <input type="text" placeholder="Pesquisar..." />
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop" alt="Filmes">
+
+        <div class="card-content">
+          <h3>Filmes em Alta</h3>
+          <p>Descubra os lançamentos mais assistidos da semana.</p>
+          <button>Ver Mais</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop" alt="Músicas">
+
+        <div class="card-content">
+          <h3>Músicas do Momento</h3>
+          <p>Ouça playlists populares e artistas em destaque.</p>
+          <button>Ver Mais</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="Games">
+
+        <div class="card-content">
+          <h3>Games Populares</h3>
+          <p>Confira os jogos mais comentados do momento.</p>
+          <button>Ver Mais</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <h2>Receba novidades do entretenimento</h2>
+
+    <p>
+      Cadastre seu e-mail para receber notícias, tendências e lançamentos.
+    </p>
+
+    <div class="newsletter-form">
+      <input type="email" placeholder="Digite seu e-mail">
+      <button>Inscrever-se</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 FunZone - Site de entretenimento moderno.</p>
+  </footer>
+
+</body>
+</html>
